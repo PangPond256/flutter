@@ -9,7 +9,8 @@ class Counter extends StatefulWidget {
 
 class _CounterState extends State<Counter> {
   // State variables
-  String massage = 'Hello World';
+  // String massage = 'Hello World';
+  int count = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,7 +23,7 @@ class _CounterState extends State<Counter> {
       ),
       body: Center(
         child: Text(
-          massage,
+          "Count = $count",
           style: TextStyle(fontSize: 22, color: Colors.pink[700]),
         ),
       ),
@@ -31,11 +32,12 @@ class _CounterState extends State<Counter> {
           // debugPrint('test'); // show result in debug
           setState(() {
             // massage = (massage == 'Hello World') ? "Hello me" : "Hello World";
-            if (massage == "Hello World") {
-              massage = 'Hello me';
-            } else {
-              massage = "Hello World";
-            }
+            // if (massage == "Hello World") {
+            //   massage = 'Hello me';
+            // } else {
+            //   massage = "Hello World";
+            // }
+            count++;
           });
         },
         backgroundColor: Colors.blue,
