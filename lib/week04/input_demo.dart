@@ -20,15 +20,14 @@ class _InputDemoState extends State<InputDemo> {
         child: Column(
           children: [
             TextField(
-              controller: tcName,
-              decoration: const InputDecoration(hintText: "Enter your name"),
-              
-              // ถ้าอยากให้พิมพ์แล้วแสดงเลย (ไม่ต้องกดปุ่ม) ให้ใช้ onChanged:
-              // onChanged: (txt) {
-              //   setState(() {
-              //     message = txt;
-              //   });
-              // },
+              decoration: InputDecoration(
+                border: OutlineInputBorder(),
+                labelText: 'Enter your name',
+                suffixIcon: IconButton(
+                  onPressed: tcName.clear,
+                  icon: Icon(Icons.clear),
+                ),
+              ),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
@@ -37,7 +36,7 @@ class _InputDemoState extends State<InputDemo> {
                   message = tcName.text;
                 });
               },
-              child: const Text("Submit"),
+              child: const Text("Ok"),
             ),
             const SizedBox(height: 16),
             Text(message),
